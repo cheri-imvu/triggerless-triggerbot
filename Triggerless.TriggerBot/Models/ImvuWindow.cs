@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 using Triggerless.Native;
 using WindowsInput;
@@ -44,17 +45,22 @@ namespace Triggerless.TriggerBot.Models
                 return true;
             }
             _imvuChatWindow = IntPtr.Zero;
-            Process[] p = Process.GetProcesses();
+            Process[] p = Process
+                .GetProcesses()
+                .Where(proc => proc.ProcessName
+                .ToLowerInvariant()
+                .StartsWith("imvu"))
+                .ToArray();
             var imvuProcs = new List<Process>();
             foreach (var proc in p)
             {
-                var procName = proc.ToString().ToLowerInvariant();
+                string procName = proc.ProcessName.ToLowerInvariant();
                 // We added IMVUQualityAgent to support IMVU Lite.
                 if (procName.Contains("imvuclient") || procName.Contains("imvuqualityagent"))
                 {
                     if (proc.MainWindowHandle != IntPtr.Zero &&
                         proc.MainWindowTitle != null &&
-                        proc.MainWindowTitle.StartsWith("[#]")) //don't send to Sandboxie
+                        !proc.MainWindowTitle.StartsWith("[#]")) //don't send to Sandboxie
                     {
                         imvuProcs.Add(proc);
                     }

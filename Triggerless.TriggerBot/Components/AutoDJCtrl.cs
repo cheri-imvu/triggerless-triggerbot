@@ -11,7 +11,6 @@ namespace Triggerless.TriggerBot.Components
             InitializeComponent();
         }
 
-
         private LiveList<ProductDisplayInfo> _liveList;
         public LiveList<ProductDisplayInfo> LiveList {
             get => _liveList;
@@ -43,10 +42,21 @@ namespace Triggerless.TriggerBot.Components
 
         private void LiveList_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
+            RenderList();
         }
 
+        private void RenderList()
+        {
+            lstAutoDJ.Controls.Clear();
 
-
-
+            int ct = 0;
+            foreach (var product in _liveList)
+            {
+                var itemCtl = new AutoDJListItem(product);
+                itemCtl.Location = new System.Drawing.Point(0, ct * itemCtl.Height);
+                lstAutoDJ.Controls.Add(itemCtl);
+                ct++;
+            }
+        }
     }
 }
