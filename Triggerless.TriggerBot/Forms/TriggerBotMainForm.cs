@@ -149,7 +149,7 @@ namespace Triggerless.TriggerBot
 
             //CheckForImvu(false);
             SettingsLoad();
-            bntSearch_Click(null, null);
+            btnSearch_Click(null, null);
 
         }
 
@@ -264,14 +264,12 @@ namespace Triggerless.TriggerBot
 
         private void RenderVisibleProducts()
         {
-            var sw = new Stopwatch();
             if (_searchResults == null || _searchResults.Count == 0)
             {
                 foreach (var pc in _productPool)
                     pc.Visible = false;
                 return;
             }
-            sw.Start();
 
             int scrollY = pnlSearchResults.VerticalScroll.Value;
             int firstIndex = Math.Max(0, scrollY / ItemHeight);
@@ -293,18 +291,12 @@ namespace Triggerless.TriggerBot
                 pc.Left = 5;
             }
 
-            sw.Stop();
-            Debug.WriteLine($"RenderVisibleProducts: {sw.ElapsedMilliseconds:0.00}");
-
-
             lblNoResults.Visible = (_searchResults.Count == 0);
         }
 
         private List<ProductDisplayInfo> ProductSearch(ProductSearchType type, string text = null)
         {
             var result = new List<ProductDisplayInfo>();
-            var sw = new Stopwatch();
-            sw.Start();
 
             string searchTerm;
             switch (type)
@@ -334,8 +326,6 @@ namespace Triggerless.TriggerBot
 
             }
             _searchResults = result;
-            sw.Stop();
-            Debug.WriteLine($"Product Search: {sw.ElapsedMilliseconds:0.00}");
             return result;
         }
         
@@ -361,7 +351,7 @@ namespace Triggerless.TriggerBot
             RenderVisibleProducts();
         }
 
-        private void bntSearch_Click(object sender, EventArgs e)
+        private void btnSearch_Click(object sender, EventArgs e)
         {
             var searchTerm = txtSearch.Text.Trim().Replace("'", "''");
 
@@ -417,7 +407,7 @@ namespace Triggerless.TriggerBot
         {
             if (e.KeyChar == Convert.ToChar(Keys.Return) && btnSearch.Enabled)
             {
-                bntSearch_Click(null, null);
+                btnSearch_Click(null, null);
                 e.Handled = true;
             }
 
@@ -1162,7 +1152,7 @@ namespace Triggerless.TriggerBot
             f.SearchTagAdded += (s, args) => 
             {
                 _searchTags.Add(args.Tag);
-                bntSearch_Click(sender, e);
+                btnSearch_Click(sender, e);
             };
             f.SearchTagDeleted += (s, args) =>
             {
@@ -1172,7 +1162,7 @@ namespace Triggerless.TriggerBot
                     _searchTags.Remove(tag);
                     if (args.Update)
                     {
-                        bntSearch_Click(sender, e);
+                        btnSearch_Click(sender, e);
                     }
                 }
             };
