@@ -318,7 +318,7 @@ namespace Triggerless.TriggerBot
             this.btnSearch.Text = "🔍";
             this._toolTip.SetToolTip(this.btnSearch, "Search Title, Creator & Triggers");
             this.btnSearch.UseVisualStyleBackColor = true;
-            this.btnSearch.Click += new System.EventHandler(this.bntSearch_Click);
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
             // 
             // pnlRight
             // 

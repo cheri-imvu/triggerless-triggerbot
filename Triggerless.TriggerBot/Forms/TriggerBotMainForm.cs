@@ -19,7 +19,6 @@ namespace Triggerless.TriggerBot
 {
     public partial class TriggerBotMainForm : Form
     {
-
         private DateTime _triggerbotStartTime = DateTime.Now;
         public string StartFileArgument { get; set; } = null;
 
@@ -35,96 +34,11 @@ namespace Triggerless.TriggerBot
             InitializeAutoDJ();
         }
 
-
-        #region IMVU Presence and Interation
-
-        //private IntPtr _imvuMainWindow = IntPtr.Zero;
-        //private IntPtr _imvuChatWindow = IntPtr.Zero;
-
-        /*
-        private bool CheckForImvu(bool force)
-        {
-            if (_imvuMainWindow != IntPtr.Zero && _imvuChatWindow != IntPtr.Zero) {
-                if (User32.IsWindow(_imvuMainWindow) && User32.IsWindow(_imvuChatWindow))
-                {
-                    return true;
-                }
-            }
-
-            _imvuChatWindow = IntPtr.Zero;
-            Process[] p = Process.GetProcesses();
-            Process imvuProc = null;
-            foreach (var proc in p)
-            {
-                //Debug.WriteLine($"{proc}");
-                if (proc.ToString().ToLowerInvariant().Contains("imvuclient"))
-                {
-                    imvuProc = proc;
-                    break;
-                }
-            }
-
-            if (imvuProc == null)
-            {
-                if (force) 
-                {
-                    var message = "TriggerBot can't play the triggers if IMVU Classic isn't running. Launch it now?";
-                    var dlgResult = StyledMessageBox.Show(this, message,
-                        "IMVU isn't running", MessageBoxButtons.YesNo, 
-                        MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1);
-                    if (dlgResult == DialogResult.Yes)
-                    {
-                        var exeName = Path.Combine(PlugIn.Location.ImvuLocation, "IMVUQualityAgent.exe");
-                        if (!File.Exists(exeName)) 
-                        {
-                            StyledMessageBox.Show("You have to install IMVU Classic first.", "Install IMVU Classic", MessageBoxButtons.OK);
-                            Process.Start("https://www.imvu.com/download.php");
-                        }
-                        else
-                        {
-                            Process.Start(exeName);
-                        }
-                    }
-                } 
-                return false;
-            }
-            _imvuMainWindow = imvuProc.MainWindowHandle;
-
-            /*
-             * The IMVU chat window is a child of the main window, but it is not a direct child. 
-             * It is a child of a child of the main window. So we have to enumerate all the descendants
-             * of the main window to find it.
-            
-            var sysWindow = new SystemWindow(_imvuMainWindow);
-            var descendants = sysWindow.AllDescendantWindows;
-            foreach (var descendant in descendants)
-            {
-                if (descendant.ClassName == "ImvuNativeWindow" && descendant.Title == "Floating Tool")
-                {
-                    _imvuChatWindow = descendant.Parent.HWnd;
-                    break;
-                }
-            }
-
-            if (_imvuChatWindow == IntPtr.Zero)
-            {
-                StyledMessageBox.Show(this, "TriggerBot won't work if you're not in a chat room",
-                    "IMVU isn't running", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return false;
-            }
-
-            This never worked reliably, so I'm going to just assume that the main window is the chat window.
-            return true;
-        }
-            */
-
-
         private void WearItem(object sender, WearItemEventArgs e)
         {
             var line = $"*use {e.ProductId}";
             ImvuWindow.SendText(line);
         }
-        #endregion
 
         #region Inventory Update
         // Inventory Update
@@ -223,7 +137,6 @@ namespace Triggerless.TriggerBot
                 _productPool.Add(pc);
             }
         }
-
 
         private List<ProductTag> _searchTags = new List<ProductTag>();
 
@@ -830,6 +743,7 @@ namespace Triggerless.TriggerBot
 
             if (_autoDJList != null && _autoDJList.IsLive)
             {
+
 
             }
 
